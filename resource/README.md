@@ -1623,9 +1623,9 @@ delete rule (the finding names the column), one finding per cause, in resource o
 cascade releases none of their objects and the orphaned-file cleanup removes them. The
 facts ride the table map the schema read records,
 `INFORMATION_SCHEMA.TABLES.ON_DELETE_ACTION` and `REFERENTIAL_CONSTRAINTS.DELETE_RULE`, so
-a cached schema audits like a fresh one. Further findings of this class arrive with their
-own register items. Example: [RefitTask.PhotoKey](lodestar/pkg/resources/refit_tasks.go),
-interleaved in Refits on cascade.
+a cached schema audits like a fresh one. Example:
+[RefitTask.PhotoKey](lodestar/pkg/resources/refit_tasks.go), interleaved in Refits on
+cascade.
 
 **The orphaned-file cleanup.** An object no row holds is left behind only by a crash
 between the stream and the commit, a cascade, or a row deletion policy, and the
