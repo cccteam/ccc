@@ -41,9 +41,9 @@ const CastFile = "cast.json"
 
 // Persona is one member of the cast: a seeded account a person may sign in as.
 type Persona struct {
-	// Login is the persona's sign-in name: the username of the account the migrate
-	// command seeds, and the subject of the identity the provider asserts. Lowercase
-	// letters, digits, dots, hyphens and underscores, starting with a letter.
+	// Login is the persona's sign-in name: the username of the account the application
+	// seeds, and the subject of the identity the provider asserts. Lowercase letters,
+	// digits, dots, hyphens and underscores, starting with a letter.
 	Login string `json:"login"`
 	// Name is the persona's display name, which the picker shows; the login when empty.
 	Name string `json:"name,omitempty"`
