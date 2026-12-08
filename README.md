@@ -21,10 +21,3 @@ the tag, moves every pin to the tag; the release pull request merges only when i
 is green. The order is the module graph's: ccc, accesstypes, cache, pkg, securehash, sns,
 tracer, logger and spxscan first, then httpio, cloud and db-initiator, then session,
 access and middleware, then resource.
-
-## impulse and bedrock
-
-The impulse and bedrock modules that were developed in this repository now live in the
-impulseframework organization, at `github.com/impulseframework/impulse` and
-`github.com/impulseframework/bedrock`, and get no further changes here. Their releases up
-to the move stay available under this repository's `impulse/v*` and `bedrock/v*` tags.
