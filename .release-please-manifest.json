@@ -7,6 +7,6 @@
   "cache": "0.2.4",
   "securehash": "0.0.20",
   "tracer": "0.3.2",
-  "middleware": "0.0.16",
+  "middleware": "0.0.17",
   "cloud": "0.2.3"
 }
