@@ -6,7 +6,7 @@ import (
 
 	"github.com/cccteam/access"
 	"github.com/cccteam/ccc/accesstypes"
-	"github.com/cccteam/ccc/impulse/persona"
+	"github.com/cccteam/ccc/resource/lodestar/pkg/persona"
 	"github.com/cccteam/httpio"
 	"github.com/cccteam/session"
 	"github.com/go-playground/errors/v5"
