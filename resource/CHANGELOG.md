@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.16.12](https://github.com/cccteam/ccc/compare/resource/v0.16.11...resource/v0.16.12) (2026-12-08)
+
+
+### Bug Fixes
+
+* **resource:** a generator that sets no Spanner emulator version is refused with a message that names WithSpannerEmulatorVersion, where the container runtime refused an image with an empty tag ([#1322](https://github.com/cccteam/ccc/issues/1322)) ([cff1046](https://github.com/cccteam/ccc/commit/cff104651deb68aeb4c235bba3938c323a5a9c04))
+* **resource:** rebuild the generator schema cache when the emulator or generator version changes ([#1322](https://github.com/cccteam/ccc/issues/1322)) ([cff1046](https://github.com/cccteam/ccc/commit/cff104651deb68aeb4c235bba3938c323a5a9c04))
+
+
+### Code Upgrade
+
+* **deps:** bump the go-dependencies group across 2 directories with 16 updates ([#1338](https://github.com/cccteam/ccc/issues/1338)) ([d23d072](https://github.com/cccteam/ccc/commit/d23d0727a3432790b514d0cc5afdc369794c1552))
+* **deps:** bump the go-dependencies group across 2 directories with 6 updates ([#1329](https://github.com/cccteam/ccc/issues/1329)) ([6f03781](https://github.com/cccteam/ccc/commit/6f03781ac9ea5e87668b1a4b9f14d48c62e8ace7))
+* **deps:** Go 1.27.4 for net/http GO-2026-6859 ([#1296](https://github.com/cccteam/ccc/issues/1296)) ([#1312](https://github.com/cccteam/ccc/issues/1312)) ([1c0d719](https://github.com/cccteam/ccc/commit/1c0d719828abd3623927b2adb8f15eacefecaa84))
+
 ## [0.16.11](https://github.com/cccteam/ccc/compare/resource/v0.16.10...resource/v0.16.11) (2026-11-07)
 
 
