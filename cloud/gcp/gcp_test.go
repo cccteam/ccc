@@ -50,7 +50,7 @@ func TestOpenRefusesBadSampling(t *testing.T) {
 // struct: the import path and name, and each field's name, type and env tag, by
 // reflection; each field's doc comment from the source, read the way the tools read a
 // declared field's. A field renamed, retagged or re-documented without the declaration
-// following fails here, in the module declaring it, and not in impulse or bedrock.
+// following fails here, in the module declaring it, and not in a tool reading it.
 func TestSettingsDeclaration(t *testing.T) {
 	t.Parallel()
 
@@ -76,7 +76,7 @@ func TestSettingsDeclaration(t *testing.T) {
 
 // fieldDocs reads the doc comment of every field of the named struct from the package's
 // source files: the comment's text without its markers, one line per source line, as
-// bedrock's reader and impulse's scan read a field the application declares.
+// the tools read a field the application declares.
 func fieldDocs(t *testing.T, structName string) map[string]string {
 	t.Helper()
 
