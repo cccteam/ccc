@@ -6,7 +6,7 @@
   "resource": "0.16.11",
   "cache": "0.2.5",
   "securehash": "0.0.21",
-  "tracer": "0.3.2",
+  "tracer": "0.3.3",
   "middleware": "0.0.17",
   "cloud": "0.2.4"
 }
