@@ -14,7 +14,6 @@ require (
 	github.com/cccteam/ccc v0.3.7
 	github.com/cccteam/ccc/accesstypes v0.7.1
 	github.com/cccteam/ccc/cloud v0.2.3
-	github.com/cccteam/ccc/impulse v0.6.4
 	github.com/cccteam/ccc/resource v0.15.4
 	github.com/cccteam/ccc/tracer v0.3.2
 	github.com/cccteam/db-initiator v0.4.5
@@ -161,5 +160,3 @@ require (
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261118221215-c8830f628b3f // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 )
-
-replace github.com/cccteam/ccc/impulse => ../../impulse

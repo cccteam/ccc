@@ -54,7 +54,7 @@ type Config struct {
 	// ProjectID is the Google Cloud project the database belongs to. Against the
 	// emulator any id serves, and the browser connects with the same one.
 	ProjectID string
-	// DatabaseID is the Firestore database, by id (APP_FIRESTORE_DATABASE as bedrock
+	// DatabaseID is the Firestore database, by id (APP_FIRESTORE_DATABASE as a deployment
 	// hands it to an application); empty is the default database.
 	DatabaseID string
 	// APIKey is the Firebase web API key the browser initializes the SDK with in

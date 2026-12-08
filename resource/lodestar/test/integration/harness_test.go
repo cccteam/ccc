@@ -1302,9 +1302,9 @@ func (b *browser) xsrfToken() string {
 // provesGrant names the conditional grant a test case proves. It parses the auth's
 // embedded role file (crew.Roles() or members.Roles()) and fails unless a grant for the
 // role, permission, and resource carries exactly that condition text, so a case whose
-// grant is gone or reworded fails here even when nobody ran impulse check, whose
-// conditions-proven check reads these calls to find the conditional grants no case names.
-// Write the arguments as literals: the check reads them from the source.
+// grant is gone or reworded fails here. Write the arguments as literals: a
+// conditions-proven check reads these calls from the source to find the conditional
+// grants no case names.
 func provesGrant(t *testing.T, roles access.RoleFile, role accesstypes.Role, permission accesstypes.Permission, res accesstypes.Resource, condition string) {
 	t.Helper()
 

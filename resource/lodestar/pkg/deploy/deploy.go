@@ -9,7 +9,7 @@
 // memberships only, so there is nothing to copy into it per deploy or per tenant, and a
 // rollback carries its own file.
 //
-// Demonstrates: impulse.bootstrapped, auth.two-populations.
+// Demonstrates: auth.two-populations.
 package deploy
 
 import (

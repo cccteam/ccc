@@ -1,6 +1,6 @@
 package resource
 
-// The semantic differential (design plan §11, backlog #52): the rendered SQL
+// The semantic differential (design plan §11): the rendered SQL
 // must mean what the condition text says. A seeded property draws random
 // conditional grants and random rows, writes the rows to the Spanner
 // emulator, runs the read statement, the write check-SELECT, and the

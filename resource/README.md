@@ -826,8 +826,8 @@ default, an outlet and a prefix mounted by hand, matched against the start of th
 kind existed reads as prefixes), its `log` word (`always`, `onEvent`, `sampled` with its
 `fraction`, `never`) and its `traces` setting (`followFrontEnd`, `capped` with its `rate`,
 `off`), the words and the setting each present only where declared, read into
-`ReleaseFile.Surfaces`; bedrock renders the stack's own log exclusion from them, a route
-matched to the end of its path and a prefix by prefix.
+`ReleaseFile.Surfaces`; the application's stack renders its own log exclusion from them, a
+route matched to the end of its path and a prefix by prefix.
 
 **The generated test** drives every generated route through `New` with recording stubs
 and asserts the middleware each request passed through, in order, for its outlet; that
@@ -1614,17 +1614,16 @@ through a separate pass instead: `Generator.Audit()` returns the findings of the
 `Generate()` (a `[]Finding`, each a sealed kind beside `Warnings()`; nil before a run),
 and a normal generation never prints them. An application's generate program prints them
 on demand: `go run ./cmd/generate/resourcegenerator -audit` in Lodestar, which prints
-the warnings as `Warning: <text>` and then each finding as `Audit: <text>`, one per line
-(`impulse audit` runs the same for a skeleton application once it lands); `go generate
-./...` passes no flag and prints no finding. The first finding, `CascadeReleaseFinding`,
-names a resource that stores files on a table whose rows the database deletes by cascade,
-because the table is an interleaved child declared `ON DELETE CASCADE` (the finding
-names the parent) or a foreign key on it carries the `CASCADE` delete rule (the finding
-names the column), one finding per cause, in resource order: a cascade releases none of
-their objects and the orphaned-file cleanup removes them. The facts ride the table map the schema read
-records, `INFORMATION_SCHEMA.TABLES.ON_DELETE_ACTION` and
-`REFERENTIAL_CONSTRAINTS.DELETE_RULE`, so a cached schema audits like a fresh one.
-Further findings of this class arrive with their own register items. Example:
+the warnings as `Warning: <text>` and then each finding as `Audit: <text>`, one per line;
+`go generate ./...` passes no flag and prints no finding. The first finding,
+`CascadeReleaseFinding`, names a resource that stores files on a table whose rows the
+database deletes by cascade, because the table is an interleaved child declared `ON DELETE
+CASCADE` (the finding names the parent) or a foreign key on it carries the `CASCADE`
+delete rule (the finding names the column), one finding per cause, in resource order: a
+cascade releases none of their objects and the orphaned-file cleanup removes them. The
+facts ride the table map the schema read records,
+`INFORMATION_SCHEMA.TABLES.ON_DELETE_ACTION` and `REFERENTIAL_CONSTRAINTS.DELETE_RULE`, so
+a cached schema audits like a fresh one. Example:
 [RefitTask.PhotoKey](lodestar/pkg/resources/refit_tasks.go), interleaved in Refits on
 cascade.
 
@@ -1807,11 +1806,11 @@ database, the web API key and the emulator host) and opens it with `Open`, as it
 the database driver (`resource/database/spanner`, whose `Settings` are the three Spanner
 variables and the emulator host and whose `Open` builds the resource client) and the job
 driver (`resource/jobs/cloudrun`), each bound under a neutral import alias (section 20);
-each driver publishes the declaration of its settings in the package beside it, which
-impulse's checks and bedrock's stack read. Against the emulator with no project named,
-the live driver opens the emulator's database under `firestore.EmulatorProject`
-(`live-emulator`), and the token route hands the browser the same id. The layout is
-`subscriptions/{id}`, a flat server-owned collection with a
+each driver publishes the declaration of its settings in the package beside it, for
+the tools that read an application without loading it. Against the emulator with no
+project named, the live driver opens the emulator's database under
+`firestore.EmulatorProject` (`live-emulator`), and the token route hands the browser the
+same id. The layout is `subscriptions/{id}`, a flat server-owned collection with a
 time-to-live on `expiry` and one composite index per lookup shape, and
 `users/{uid}/changes/{id}` with a time-to-live on `expires`, which a user may read for
 their own uid and nobody writes from a client; `firestore.rules`, `firestore.indexes.json`
@@ -1844,7 +1843,7 @@ no client reads it.
 
 **What an application wires.** One method, `LiveService() live.Service`, returning the
 Firestore service: the configured Firestore database (`APP_FIRESTORE_DATABASE`, the
-database bedrock hands the application; the project, and the optional Firebase web API
+database a deployment hands the application; the project, and the optional Firebase web API
 key `APP_FIREBASE_API_KEY`), or the emulator (`FIRESTORE_EMULATOR_HOST`). Every
 application wires one; the generated handlers assume it, and a test harness wires
 `live.NewFake()`. The infrastructure applies the indexes and the time-to-live policies.
@@ -2296,8 +2295,8 @@ refuses every call too. `scheduled.NewFake()` stands in for Google's keys in a t
 token it mints for a URL and an email is one Cloud Scheduler would present.
 
 **The schedule.** The generator writes each scheduled route with its schedule and zone into
-the release file (section 8), and that is where the application's stack reads them: bedrock
-renders one Cloud Scheduler job per scheduled route in every environment, never in a
+the release file (section 8), and that is where the application's stack reads them: it
+holds one Cloud Scheduler job per scheduled route in every environment, never in a
 pull-request stack, calling `https://<the environment's canonical hostname><path>` with a
 token of the invoker identity it creates, and sets `APP_SCHEDULER_INVOKER` on the service.
 
@@ -2311,7 +2310,8 @@ service) and `resource/jobs/cloudrun` (the job starter), beside the cloud driver
 it reads, which the application's configuration embeds; `Open`, which builds the driver
 from them; a `Driver` (the live driver's is its `Service`) with `Close`; and a
 `declaration` package beside it that publishes the settings' declaration for the tools
-that read an application without loading it (impulse's checks, bedrock's stack).
+that read an application without loading it (one that checks the application, one that
+builds its stack).
 
 The application binds each driver under one neutral import alias, one per kind of
 driver: `database`, `liveservice` (`live` is the seam package, `resource/live`, which
@@ -2334,9 +2334,8 @@ section 13), and the live driver resolves its own emulator project
 applications on two providers. What stays vendor-specific is the Spanner client the
 database driver also holds (`Driver.SpannerClient`), which the session store and the
 permission engine open on until the PostgreSQL client lands (cccteam/ccc#852); the data
-level names that seam in one comment. Lodestar
-([data.go](lodestar/pkg/config/data.go), [site.go](lodestar/pkg/config/site.go)) and
-the skeleton candidates are the examples.
+level names that seam in one comment. Lodestar ([data.go](lodestar/pkg/config/data.go),
+[site.go](lodestar/pkg/config/site.go)) is the example.
 
 ## 21. User management
 

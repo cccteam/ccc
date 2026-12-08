@@ -8,7 +8,7 @@
 // database and exits; -force <n> and -force-data <n> set a table to a version, clean
 // (-1 for no version), print the row before and after, and exit. None of them applies a
 // migration, so a force refuses -seed and -version. The pipeline passes them from the
-// operations workflow (bedrock deploy migrate); they work anywhere the job runs.
+// operations workflow; they work anywhere the job runs.
 package main
 
 import (

@@ -41,7 +41,7 @@ import (
 
 const (
 	// DirVariable names the directory the image carries the compiled programs in; the
-	// image sets it (bedrock's Dockerfile sets APP_PROGRAMS=/programs). Each file is
+	// image sets it (its Dockerfile sets APP_PROGRAMS=/programs). Each file is
 	// named <name>-<os>-<arch>, corral-linux-amd64. Unset, the server carries no
 	// programs and refuses every fetch saying so.
 	DirVariable = "APP_PROGRAMS"

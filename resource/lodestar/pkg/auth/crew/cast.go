@@ -6,7 +6,7 @@ import (
 
 	"github.com/cccteam/access"
 	"github.com/cccteam/ccc/accesstypes"
-	"github.com/cccteam/ccc/impulse/persona"
+	"github.com/cccteam/ccc/resource/lodestar/pkg/persona"
 	"github.com/cccteam/httpio"
 	"github.com/cccteam/session"
 	"github.com/go-playground/errors/v5"
@@ -15,7 +15,7 @@ import (
 // castFile is the cast of the persona sign-in: the personas the test environments offer,
 // declared beside this package in cast.json (login, name, address and roles, each role
 // one the role file defines). The pipeline registers the cast with the persona provider
-// after traffic (bedrock deploy persona register), and the application seeds its
+// after traffic, and the application seeds its
 // accounts at start where the method is registered (SeedCast). The logins are on no
 // manifest: hq holds Headquarters, the fleet's global administration; warden holds
 // SectorMarshal in every sector; rookie holds Cadet in every sector.

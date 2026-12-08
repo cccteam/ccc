@@ -51,11 +51,11 @@ func LoadDatabaseSettings(ctx context.Context) (DatabaseSettings, error) {
 // import names: the Firestore driver's project and database the live service runs on,
 // beside the application's database, the web API key the browser initializes the SDK
 // with, and the emulator host), embedded so the driver declares them and the tools read
-// its declaration. The database id is how bedrock hands the database to an application
-// (APP_FIRESTORE_DATABASE), with its project (GOOGLE_CLOUD_FIRESTORE_PROJECT); the
-// emulator host is how the development stack does. One of the two is required: every
-// application wires the live service, and the driver refuses to open without a database
-// for it.
+// its declaration. The database id is how a deployment hands the database to an
+// application (APP_FIRESTORE_DATABASE), with its project
+// (GOOGLE_CLOUD_FIRESTORE_PROJECT); the emulator host is how the development stack does.
+// One of the two is required: every application wires the live service, and the driver
+// refuses to open without a database for it.
 type LiveSettings struct {
 	liveservice.Settings
 }
@@ -471,9 +471,9 @@ type dataConfig struct {
 	// APP_SIGN_UP_USERNAME.
 	CrewSignUpRedirectURL string `env:"APP_CREW_SIGN_UP_REDIRECT_URL"`
 	// The crew auth's persona registration, the sign-in of the test environments: the
-	// persona provider's issuer, which bedrock sets in a pull-request environment and the
+	// persona provider's issuer, which the stack sets in a pull-request environment and the
 	// first environment alone (the method is registered where it is set and nowhere
-	// else), the deployment's client ID at the provider, which bedrock derives from the
+	// else), the deployment's client ID at the provider, which the stack derives from the
 	// placement's client ID root, and the callback the provider returns the browser to.
 	// Under the skipAuth tag the provider is simulated: every sign-in through it is
 	// APP_PERSONA_USERNAME, a login of the cast.

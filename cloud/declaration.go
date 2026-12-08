@@ -2,8 +2,8 @@
 // on a settings struct, which an application embeds in its configuration instead of
 // declaring the variables itself. The driver exports that struct's declaration in the
 // shape this package defines, for the tools that read an application without loading its
-// packages (impulse's checks, bedrock's stack) and have to know which variables the
-// embedding declares.
+// packages (one that checks the application, one that builds its stack) and have to know
+// which variables the embedding declares.
 package cloud
 
 // Declaration is a settings struct's declaration: where the struct is, and the env-tagged

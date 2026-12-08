@@ -67,7 +67,7 @@ func TestConsoleCarriesLibrarySurface(t *testing.T) {
 			absent: []string{"stayLoggedIn", "idle."},
 		},
 		{
-			name:   "the notices stack at the top of the viewport, as the skeleton places them",
+			name:   "the notices stack at the top of the viewport",
 			file:   "app/app.component.scss",
 			want:   []string{".alert-container {", "top: 12px;", "transform: translateX(-50%);"},
 			absent: []string{"bottom: 16px;"},

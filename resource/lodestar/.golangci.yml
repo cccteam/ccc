@@ -66,6 +66,7 @@ linters:
             - github.com/go-chi/chi/v5
             - github.com/go-playground/errors/v5
             - github.com/go-playground/validator/v10
+            - github.com/google/go-cmp
             - github.com/jtwatson/server
             - github.com/sethvargo/go-envconfig
             - github.com/shopspring/decimal
@@ -163,7 +164,7 @@ linters:
       - linters:
           - gomoddirectives
         path: go\.mod
-        text: ccc/(resource|impulse)
+        text: ccc/resource
     paths:
       - third_party$
       - builtin$

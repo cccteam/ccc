@@ -23,7 +23,7 @@ import (
 //
 //	-ldflags "-X github.com/cccteam/ccc/resource/shipped.Release=1.5.0"
 //
-// bedrock's image build stamps it on every program the release ships. Empty in a build
+// The image build stamps it on every program the release ships. Empty in a build
 // that stamps nothing, where OwnRelease falls back to the build information.
 var Release string
 

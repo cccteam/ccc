@@ -2,7 +2,7 @@
 // console's and the portal's built Angular bundles under /console/ and /portal/, and the
 // root alone redirecting to the console.
 //
-// Demonstrates: impulse.bootstrapped, ci-stub.
+// Demonstrates: ci-stub.
 package main
 
 import (

@@ -1,2 +1,0 @@
-DROP INDEX StaffSessionUsersByNormalizedUsername;
-DROP TABLE StaffSessionUsers;

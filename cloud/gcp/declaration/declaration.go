@@ -1,8 +1,8 @@
 // Package declaration publishes the declaration of the Google Cloud driver's settings
-// struct for the tools that read an application embedding it without loading its
-// packages (impulse's checks, bedrock's stack): what gcp.Settings declares, in the shape
-// the cloud package defines. It imports nothing of the driver, so a tool reading the
-// declaration links none of the cloud clients the driver opens.
+// struct for the tools that read an application embedding it without loading its packages
+// (one that checks the application, one that builds its stack): what gcp.Settings
+// declares, in the shape the cloud package defines. It imports nothing of the driver, so
+// a tool reading the declaration links none of the cloud clients the driver opens.
 package declaration
 
 import "github.com/cccteam/ccc/cloud"

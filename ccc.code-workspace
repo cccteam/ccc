@@ -37,12 +37,8 @@
       "path": "middleware",
     },
     {
-      "name": "impulse",
-      "path": "impulse",
-    },
-    {
-      "name": "bedrock",
-      "path": "bedrock",
+      "name": "cloud",
+      "path": "cloud",
     },
   ],
   "settings": {
@@ -55,8 +51,7 @@
       "securehash": true,
       "tracer": true,
       "middleware": true,
-      "impulse": true,
-      "bedrock": true,
+      "cloud": true,
     },
   },
 }
