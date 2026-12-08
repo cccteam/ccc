@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.21](https://github.com/cccteam/ccc/compare/securehash/v0.0.20...securehash/v0.0.21) (2026-12-08)
+
+
+### Code Upgrade
+
+* **deps:** bump golang.org/x/crypto ([#1331](https://github.com/cccteam/ccc/issues/1331)) ([4e0c9ee](https://github.com/cccteam/ccc/commit/4e0c9eee7c68171cba4d4963ebff2a18bbf8910b))
+* **deps:** Go 1.27.4 for net/http GO-2026-6859 ([#1296](https://github.com/cccteam/ccc/issues/1296)) ([#1312](https://github.com/cccteam/ccc/issues/1312)) ([1c0d719](https://github.com/cccteam/ccc/commit/1c0d719828abd3623927b2adb8f15eacefecaa84))
+
 ## [0.0.20](https://github.com/cccteam/ccc/compare/securehash/v0.0.19...securehash/v0.0.20) (2026-10-23)
 
 
