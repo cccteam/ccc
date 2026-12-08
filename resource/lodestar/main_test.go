@@ -5,11 +5,11 @@ import (
 	"testing"
 )
 
-// TestModuleRoot is the module root's own test: the process files the tool laid in are
-// where the Procfile and the README say, and the demonstration index
-// (demonstrations_test.go) runs beside it.
+// TestModuleRoot is the module root's own test: the process files are where the Procfile
+// and the README say, and the demonstration index (demonstrations_test.go) runs beside
+// it.
 //
-// Demonstrates: demonstration-index, ci-stub, impulse.bootstrapped, regen-idempotent.
+// Demonstrates: demonstration-index, ci-stub, regen-idempotent.
 func TestModuleRoot(t *testing.T) {
 	t.Parallel()
 
