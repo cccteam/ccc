@@ -165,12 +165,6 @@ linters:
           - gomoddirectives
         path: go\.mod
         text: ccc/resource
-      # The registration a deploy sends the persona provider names the redirect URIs under
-      # redirectUris, the provider's field: the initialism is one word in the wire format.
-      - linters:
-          - tagliatelle
-        path: pkg/persona/persona\.go
-        text: redirectUris
     paths:
       - third_party$
       - builtin$

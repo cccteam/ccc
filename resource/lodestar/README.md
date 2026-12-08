@@ -795,9 +795,8 @@ manifest: pick a card, sign in, switch, never more than two clicks.
   `roles.json`, every grant in §7 per auth, embedded in the binary; `pkg/auth/signal.go`:
   the policy signal both engines take, over the live service;
   `cmd/bootstrap/users.json`: the personas and the droid.
-- `pkg/persona`: the persona sign-in's contract, which the crew's cast is read through
-  (`pkg/auth/crew/cast.go`): the cast file's shape and its checks, the client ID a
-  deployment is known by at the persona provider, and the registration a deploy sends it.
+- `pkg/persona`: the cast file of the persona sign-in, its shape and its checks, which the
+  crew's cast is read through (`pkg/auth/crew/cast.go`).
 - `schema/migrations` and `schema/devseed`: the schema and the world the suites and the
   demo share; one mission's deadline is written as bootstrap time plus three minutes so the
   overseer's grant flips during a live walkthrough.
