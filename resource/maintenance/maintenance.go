@@ -2,7 +2,7 @@
 // revision the deploy pipeline starts with the maintenance variable set, before a release
 // that replaces or interrupts the database, so that the people using the application see
 // a maintenance page instead of errors while the database is away. The framework owns it;
-// no application writes it. The skeletons' mains, and every application's, call Requested
+// no application writes it. Every application's main calls Requested
 // before the site configuration is built: when the variable is set, the process serves the
 // maintenance handler on PORT and returns, so no database client, no session store and no
 // secret is opened. The handler answers every request 503 Service Unavailable with a

@@ -68,7 +68,7 @@ Two, named in `firestore.indexes.json` as `fieldOverrides` with `ttl: true`:
   ten minutes after it was written. The browser only reads what is newer than what it
   saw, so an expired document was already consumed or never needed.
 
-The infrastructure applies the indexes and the policies (bedrock, a separate item);
+The infrastructure applies the indexes and the policies;
 nothing here creates them. Against the emulator no index is needed, and nothing
 expires.
 
@@ -94,14 +94,14 @@ The package is the live driver, in the shape the cloud driver set: an applicatio
 `Settings` in its configuration and calls `Open`. `Settings` declares the variables
 (`GOOGLE_CLOUD_FIRESTORE_PROJECT`, `APP_FIRESTORE_DATABASE`, `APP_FIREBASE_API_KEY`,
 `FIRESTORE_EMULATOR_HOST`), and `declaration.Settings()` in the package beside it
-publishes that declaration for impulse's checks and bedrock's stack. `Open(ctx, settings,
-opts...)` refuses a database named without its project, and a configuration naming
-neither a database nor the emulator, since the live service is required; against the
-emulator with no project named, the database opens under `EmulatorProject`
-(`live-emulator`), a fixed id of the driver's own, so every process of the application
-and the browser, which the token route hands the id to, open one database, since the
-emulator takes any project id. `Settings.BrowserOrigins` names the origins the content
-security policy admits for the change feed.
+publishes that declaration for the tools that read an application without loading it.
+`Open(ctx, settings, opts...)` refuses a database named without its project, and a
+configuration naming neither a database nor the emulator, since the live service is
+required; against the emulator with no project named, the database opens under
+`EmulatorProject` (`live-emulator`), a fixed id of the driver's own, so every process of
+the application and the browser, which the token route hands the id to, open one database,
+since the emulator takes any project id. `Settings.BrowserOrigins` names the origins the
+content security policy admits for the change feed.
 
 The application binds the driver under the neutral alias `liveservice` (`liveservice
 "github.com/cccteam/ccc/resource/live/firestore"`; `live` is the seam package,

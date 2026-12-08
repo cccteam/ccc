@@ -48,8 +48,7 @@ func Hold(t *testing.T, settings reflect.Type, got cloud.Declaration) {
 
 // fieldDocs reads the doc comment of every field of the named struct from the Go files
 // of the working directory, the package under test: the comment's text without its
-// markers, one line per source line, as bedrock's reader and impulse's scan read a field
-// the application declares.
+// markers, one line per source line, as the tools read a field the application declares.
 func fieldDocs(t *testing.T, structName string) map[string]string {
 	t.Helper()
 
