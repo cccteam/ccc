@@ -5,10 +5,9 @@
 //
 // The root opens the data level once and registers every command over it; a command is
 // a package under cmd/jobs around its work in pkg/jobs (today cleanup-files, the
-// orphaned-file cleanup), and impulse add job <name> adds one. On Cloud Run the same
-// binary runs as the job the scheduled methods start: Cloud Scheduler calls the service,
-// and the service starts the job deployed with it, with the command as the container's
-// arguments.
+// orphaned-file cleanup). On Cloud Run the same binary runs as the job the scheduled
+// methods start: Cloud Scheduler calls the service, and the service starts the job
+// deployed with it, with the command as the container's arguments.
 package main
 
 import (

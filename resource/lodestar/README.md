@@ -9,18 +9,18 @@ runtime is something a human can log into and watch working, and so that the sta
 mission is something you can watch move. It is the generator's committed regression
 baseline and the product-shaped tour in one.
 
-Round 3 (2026-09-09) is a from-scratch rebuild born from `impulse`: the layout, the
-configuration levels, the two auth packages, the environment template, the bun workspace,
-and the deploy split come from the tool; the plan's domain sits on top. The core level
-opens the cloud driver (`cloud/gcp`) as the skeletons do, so where the process's logs and
-spans go is built from the settings the level embeds and nothing in the application names
-a logging client or a trace provider ([`cloud.driver`](pkg/config/config.go)). Every struct,
-method, test, component, and persona that proves a framework capability says so in a
-`Demonstrates:` paragraph, and [DEMONSTRATIONS.md](DEMONSTRATIONS.md) is the generated
-table of what proves what. Everything here is synthetic. The crew personas' plaintext
-passwords are committed deliberately: the application runs against a local Spanner
-emulator by default, or against a private test instance ([below](#running-against-a-real-spanner-instance)),
-and is never published.
+Round 3 (2026-09-09) is a from-scratch rebuild: a new layout, configuration levels, two
+auth packages, an environment template, a bun workspace, and a deploy split, with the
+plan's domain on top. The core level opens the cloud driver (`cloud/gcp`), so where the
+process's logs and spans go is built from the settings the level embeds and nothing in the
+application names a logging client or a trace provider
+([`cloud.driver`](pkg/config/config.go)). Every struct, method, test, component, and
+persona that proves a framework capability says so in a `Demonstrates:` paragraph, and
+[DEMONSTRATIONS.md](DEMONSTRATIONS.md) is the generated table of what proves what.
+Everything here is synthetic. The crew personas' plaintext passwords are committed
+deliberately: the application runs against a local Spanner emulator by default, or against
+a private test instance ([below](#running-against-a-real-spanner-instance)), and is never
+published.
 
 ## Running it
 
@@ -92,9 +92,8 @@ key the rows hold through the generated `resources.FileHolders()`, and deletes t
 UUID-named objects older than the window (two days by default, a day at least) that no
 row holds, refusing a store with aged objects no row holds any key in; `--dry-run` lists
 what would go. The job process is a cobra command tree (`cmd/jobs/main.go` opens the data level once and
-registers each command's package, `cmd/jobs/cleanupfiles` the cleanup's), the shape
-`impulse add job` scaffolds. On
-Cloud Run both variables are buckets (`gs://<bucket>`), which bedrock builds and names.
+registers each command's package, `cmd/jobs/cleanupfiles` the cleanup's). On Cloud Run
+both variables are buckets (`gs://<bucket>`), which the stack builds and names.
 To run the stores against a fake Cloud Storage in development instead, add to the
 Procfile `gcs: podman run --rm -p 127.0.0.1:4443:4443 docker.io/fsouza/fake-gcs-server:1.52.2
 -scheme http -port 4443 -public-host 127.0.0.1:4443 -external-url http://127.0.0.1:4443`,
@@ -215,8 +214,7 @@ file in beside itself (the old one kept as `droid.old`), says so and exits 0 for
 service manager to start the new release (`resource/shipped`). A copy built from a
 checkout never upgrades, and the development stack runs `dev` on both sides, so the
 walkthrough cannot show the upgrade; the generated router test proves the route sits
-behind the token check, and `impulse check` (`shipped-programs`) builds the program for
-each platform it declares.
+behind the token check.
 
 ## Live pages
 
@@ -499,8 +497,9 @@ the stack names in `APP_SCHEDULER_INVOKER`, and answers any other call 401, logg
 App's `SchedulerAuth` (`app/app.go`) delegates to the guard `pkg/config/site.go` builds with
 `scheduled.FromEnvironment`; in development the variable is unset, so the scheduled routes are
 off, the server says so when it starts, and every call is refused. The release file,
-`pkg/router/zz_gen_release.json`, lists the route with its schedule and zone, which bedrock
-reads to create the Cloud Scheduler job and the invoker identity in each environment.
+`pkg/router/zz_gen_release.json`, lists the route with its schedule and zone, which the
+application's stack reads to create the Cloud Scheduler job and the invoker identity in
+each environment.
 [`test/integration/scheduled_test.go`](test/integration/scheduled_test.go) calls the route on
 the served stack with tokens from a fake of Google's keys: a call with no token, with another
 identity's token, or with a token for another route is refused and deletes nothing, and the
@@ -525,8 +524,8 @@ writes no entry and a reading the method refuses writes the request's entry with
 the handler logged attached. The chain comment at the top of `pkg/router/zz_gen_router.go`
 names the word at each place, and the generated router test proves each decision against
 the logger's console exporter. The release file, `pkg/router/zz_gen_release.json`, lists the
-two surfaces under `surfaces` with their words, which bedrock reads to render the stack's own
-log exclusion from the same declarations.
+two surfaces under `surfaces` with their words, which the application's stack reads to
+render its own log exclusion from the same declarations.
 [`test/integration/request_log_test.go`](test/integration/request_log_test.go) drives both
 on the served stack and reads the console exporter's decisions: no entry for the pulse and
 the reading that land, an entry for the pulse and the reading that fail, and an entry for a
@@ -806,9 +805,8 @@ manifest: pick a card, sign in, switch, never more than two clicks.
   its `lodestar-web` job against the published `@cccteam/resource` and
   `@cccteam/resource-angular`, the versions `web/package.json` pins, installed with the
   lockfile frozen; the specs run on Angular's unit-test builder with
-  Vitest under jsdom, no browser, the wiring the
-  Impulse skeleton carries (the console's dashboard, login, header, top bar, footer, and
-  shell, the portal's login and tracker, over a scripted client from
+  Vitest under jsdom, no browser (the console's dashboard, login, header, top bar, footer,
+  and shell, the portal's login and tracker, over a scripted client from
   `@cccteam/resource-angular/testing`). The console mirrors the API's shape: every
   sector-scoped page lives under the sector segment, `/sectors/{sectorID}/...` (the
   generated `DomainRoutePath`; the decks at `/sectors/anvil/flight-deck`, the config-driven
@@ -883,9 +881,9 @@ manifest: pick a card, sign in, switch, never more than two clicks.
   unconditional grants over the empty schema and so never meets a condition;
   `test/integration`: the suites (§9), where every condition is proven over the seeded
   world through the real engines (each conditional grant names its case through
-  `provesGrant`, so `impulse check`'s conditions-proven check finds a grant no suite
-  proves, and `grants_test.go` proves the deploy path serves every unconditional grant),
-  including [`paging.nullable-sort`](test/integration/paging_test.go),
+  `provesGrant`, which fails a case whose grant is gone or reworded, and `grants_test.go`
+  proves the deploy path serves every unconditional grant), including
+  [`paging.nullable-sort`](test/integration/paging_test.go),
   [`rpc.armed-read`](test/integration/rpc_forms_test.go),
   [`impersonation.revoke`](test/integration/impersonation_ops_test.go), and the parity
   world provisioned from the shipped role files. The served suites need the simulated
@@ -908,5 +906,4 @@ annotations, or generator config: regenerate, `go test -tags skipAuth ./...`, an
 diff. The generate program prints the schema warnings after every run, one `Warning:`
 line each; `go run ./cmd/generate/resourcegenerator -audit` runs the same generation and
 also prints the audit pass's findings, one `Audit:` line each, the advisory findings
-a plain `go generate` stays silent on. `impulse check` from the module root verifies the
-agreements between the parts the tool laid in.
+a plain `go generate` stays silent on.

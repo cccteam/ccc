@@ -12,7 +12,7 @@ import (
 // surfaces, read through the reader the deploy uses: the beacon prefix, mounted by hand
 // and declared on event with traces off in the generator program, and the ingest route,
 // declared on event on its @rpc, each with only what it declares and its kind (the
-// prefix a prefix, the route a route), so bedrock renders the stack's own log exclusion
+// prefix a prefix, the route a route), so the stack renders its own log exclusion
 // from the same words the router applies, matched as the router matches them. Nothing
 // else is listed: a surface that declares nothing writes its entry always and its spans
 // follow the front end, and the file says nothing about it.

@@ -109,8 +109,8 @@ const (
 	// (the invitations, verifications and sign-ups the auth mails, each a single-use
 	// token), and the second factor's: the sign-in codes mailed for a pending sign-in
 	// and the browsers people asked to be remembered. The names are spelled out in full
-	// (not TablePrefix + "SessionUsers") so the tool's session-tables check, which
-	// reads the literals, finds their migrations.
+	// (not TablePrefix + "SessionUsers") so a check that reads the literals finds their
+	// migrations.
 	sessionsTable       = "CrewSessions"
 	usersTable          = "CrewSessionUsers"
 	identitiesTable     = "CrewSessionIdentities"

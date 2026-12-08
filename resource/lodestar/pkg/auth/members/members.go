@@ -79,8 +79,8 @@ const (
 	// counted there too, under the address), the mail links (the invitations and
 	// address verifications the auth mails, each a single-use token), and the second
 	// factor's: the sign-in codes mailed for a pending sign-in and the browsers people
-	// asked to be remembered. The names are spelled out in full so the tool's
-	// session-tables check, which reads the literals, finds their migrations.
+	// asked to be remembered. The names are spelled out in full so a check that reads the
+	// literals finds their migrations.
 	sessionsTable       = "MembersSessions"
 	usersTable          = "MembersSessionUsers"
 	identitiesTable     = "MembersSessionIdentities"

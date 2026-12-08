@@ -6,8 +6,8 @@
   z-index: 1000;
 }
 
-// The notices stack centered at the top of the viewport, over the header, as the skeleton
-// places them: the idle warning counts down there and any activity ends it.
+// The notices stack centered at the top of the viewport, over the header: the idle
+// warning counts down there and any activity ends it.
 .alert-container {
   position: fixed;
   top: 12px;
