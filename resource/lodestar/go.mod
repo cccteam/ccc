@@ -1,6 +1,6 @@
 module github.com/cccteam/ccc/resource/lodestar
 
-go 1.27.4
+go 1.27.5
 
 // lodestar is committed in the same repo (and same commits) as the resource module it
 // exercises, so it must build against the local source rather than a published version
@@ -145,9 +145,9 @@ require (
 	go.opentelemetry.io/proto/otlp v1.11.1 // indirect
 	go.uber.org/mock v0.6.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
