@@ -1,6 +1,6 @@
 module github.com/cccteam/ccc/cache
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/fxamacker/cbor/v2 v2.9.6
