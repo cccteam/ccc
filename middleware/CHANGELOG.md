@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.18](https://github.com/cccteam/ccc/compare/middleware/v0.0.17...middleware/v0.0.18) (2026-12-22)
+
+
+### Code Upgrade
+
+* **deps:** Go 1.27.5; net/http GO-2026-7052 fixed ([#1346](https://github.com/cccteam/ccc/issues/1346)) ([a098fba](https://github.com/cccteam/ccc/commit/a098fba999bbe3a9d2389d26234bb1c6e364f8e5))
+
 ## [0.0.17](https://github.com/cccteam/ccc/compare/middleware/v0.0.16...middleware/v0.0.17) (2026-12-08)
 
 
