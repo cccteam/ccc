@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.6](https://github.com/cccteam/ccc/compare/cache/v0.2.5...cache/v0.2.6) (2026-12-23)
+
+
+### Code Upgrade
+
+* **deps:** Go 1.27.5; net/http GO-2026-7052 fixed ([#1346](https://github.com/cccteam/ccc/issues/1346)) ([a098fba](https://github.com/cccteam/ccc/commit/a098fba999bbe3a9d2389d26234bb1c6e364f8e5))
+
 ## [0.2.5](https://github.com/cccteam/ccc/compare/cache/v0.2.4...cache/v0.2.5) (2026-12-08)
 
 
