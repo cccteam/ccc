@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.19](https://github.com/cccteam/ccc/compare/sns/v0.2.18...sns/v0.2.19) (2026-12-23)
+
+
+### Code Upgrade
+
+* **deps:** Go 1.27.5; net/http GO-2026-7052 fixed ([#1346](https://github.com/cccteam/ccc/issues/1346)) ([a098fba](https://github.com/cccteam/ccc/commit/a098fba999bbe3a9d2389d26234bb1c6e364f8e5))
+
 ## [0.2.18](https://github.com/cccteam/ccc/compare/sns/v0.2.17...sns/v0.2.18) (2026-12-08)
 
 
