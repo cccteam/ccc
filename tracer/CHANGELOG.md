@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.4](https://github.com/cccteam/ccc/compare/tracer/v0.3.3...tracer/v0.3.4) (2026-12-23)
+
+
+### Code Upgrade
+
+* **deps:** Go 1.27.5; net/http GO-2026-7052 fixed ([#1346](https://github.com/cccteam/ccc/issues/1346)) ([a098fba](https://github.com/cccteam/ccc/commit/a098fba999bbe3a9d2389d26234bb1c6e364f8e5))
+
 ## [0.3.3](https://github.com/cccteam/ccc/compare/tracer/v0.3.2...tracer/v0.3.3) (2026-12-08)
 
 
